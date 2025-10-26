@@ -1,0 +1,18 @@
+cliente: Demo Foods S.A.
+ubicacion: Madrid
+fecha: 2025-10-26
+autor: Tu Nombre
+contacto: tu.email@dominio.com
+
+length_m: 20
+width_m: 12
+height_m: 6
+t_inside_C: -18
+t_outside_C: 30
+panel_U_Wm2K: 0.25
+door_air_changes_per_h: 2.0
+product_kg_day: 5000
+product_t_in_C: 5
+product_cp_JkgK: 3700
+COP: 2.0
+tariff_eur_kwh: 0.18

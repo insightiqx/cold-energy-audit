@@ -1,0 +1,12 @@
+pandas
+numpy
+pydantic>=2
+jinja2
+matplotlib
+pyyaml
+# Opcionales
+weasyprint
+python-pptx
+streamlit
+statsmodels
+scikit-learn

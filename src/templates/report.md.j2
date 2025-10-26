@@ -1,0 +1,105 @@
+# 📊 Informe de Auditoría Energética – Cámara Frigorífica
+
+**Cliente:** {{ cliente }}  
+**Ubicación:** {{ ubicacion }}  
+**Fecha:** {{ fecha }}  
+**Elaborado por:** {{ autor }}  
+
+---
+
+## 1. Resumen Ejecutivo
+
+Este informe presenta una evaluación estimada del **consumo energético** y de las **pérdidas térmicas** de la cámara frigorífica analizada, así como escenarios de mejora orientados a la eficiencia y a la resiliencia ante cortes de suministro eléctrico (*blackouts*).
+
+**Principales resultados:**
+- Consumo medio estimado: **{{ kpi.consumo_kwh_dia }} kWh/día**
+- Coste energético mensual: **€{{ kpi.coste_eur_mes }} / mes**
+- Tiempo hasta alcanzar +5 °C en blackout: **{{ kpi.horas_blackout }} horas**
+- Ahorro potencial con mejoras propuestas: **{{ kpi.ahorro_potencial }}**
+
+---
+
+## 2. Datos de Entrada
+
+| Parámetro | Unidad | Valor | Comentario |
+|------------|--------|--------|-------------|
+| Largo cámara | m | {{ intake.length_m }} |  |
+| Ancho cámara | m | {{ intake.width_m }} |  |
+| Alto cámara | m | {{ intake.height_m }} |  |
+| Temperatura interior | °C | {{ intake.t_inside_C }} | Setpoint habitual |
+| Temperatura exterior media | °C | {{ intake.t_outside_C }} |  |
+| U panel equivalente | W/m²K | {{ intake.panel_U_Wm2K }} |  |
+| Renovaciones por hora (puertas) | 1/h | {{ intake.door_air_changes_per_h }} |  |
+| Carga diaria de producto | kg | {{ intake.product_kg_day }} |  |
+| Tª entrada producto | °C | {{ intake.product_t_in_C }} |  |
+| COP medio sistema | — | {{ intake.COP }} |  |
+| Tarifa eléctrica media | €/kWh | {{ intake.tariff_eur_kwh }} |  |
+
+---
+
+## 3. Resultados del Escenario Base
+
+| Concepto | Valor | Unidad | Comentario |
+|-----------|--------|---------|-------------|
+| Carga de transmisión | {{ res.q_trans_kwh_day }} | kWh/día |  |
+| Carga por infiltraciones | {{ res.q_infil_kwh_day }} | kWh/día |  |
+| Carga por producto | {{ res.q_prod_kwh_day }} | kWh/día |  |
+| Carga por otros | {{ res.q_other_kwh_day }} | kWh/día |  |
+| **Carga total** | **{{ res.q_total_kwh_day }}** | **kWh/día** |  |
+| Consumo eléctrico total | {{ res.elec_kwh_day }} | kWh/día | Q_total / COP |
+| **Coste energético estimado** | **€{{ res.cost_eur_month }}** | **€/mes** |  |
+
+![Gráfico de cargas](chart_loads.png)
+
+---
+
+## 4. Escenarios Simulados
+
+| Escenario | Cambio aplicado | Consumo (kWh/día) | Ahorro (%) | Comentario |
+|------------|----------------|-------------------|-------------|-------------|
+{% for esc in escenarios %}
+| {{ esc.nombre }} | {{ esc.cambio }} | {{ esc.kwh_dia }} | {{ esc.ahorro_pct }} | {{ esc.comentario }} |
+{% endfor %}
+
+![Comparativa](chart_scenarios.png)
+
+---
+
+## 5. Resiliencia ante Blackout
+
+Simulación de evolución térmica interna ante pérdida total de alimentación eléctrica.
+
+| Condición | Valor |
+|------------|--------|
+| Temperatura inicial | {{ blackout.t_ini }} °C |
+| Temperatura límite +5 °C alcanzada a las | {{ blackout.hora_limite }} |
+| Duración total antes de +5 °C | **{{ blackout.horas_duracion }} horas** |
+
+![Temperatura vs tiempo](chart_blackout.png)
+
+---
+
+## 6. Recomendaciones y ROI Estimado
+
+| Medida propuesta | Inversión (€) | Ahorro anual (€) | Payback (años) | Prioridad |
+|------------------|---------------|------------------|----------------|------------|
+{% for r in recomendaciones %}
+| {{ r.medida }} | {{ r.inversion }} | {{ r.ahorro_anual }} | {{ r.payback }} | {{ r.prioridad }} |
+{% endfor %}
+
+---
+
+## 7. Conclusiones
+
+- El consumo total estimado se sitúa en **{{ res.q_total_kwh_day }} kWh/día**, correspondiente a **€{{ res.cost_eur_month }} / mes**.  
+- Las pérdidas principales provienen de **{{ conclusiones.origen_principal }}**.  
+- Se identifican **{{ conclusiones.n_medidas_bajas }}** medidas con retorno menor de 2 años.  
+- La cámara presenta **autonomía térmica de {{ blackout.horas_duracion }} h** ante cortes eléctricos.
+
+---
+
+**Contacto:**  
+{{ autor }}  
+{{ contacto }}
+
+> *Este informe es orientativo y depende de los datos proporcionados por el cliente.*
