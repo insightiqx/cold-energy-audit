@@ -1,61 +1,22 @@
-# cold-energy-audit
-Mini-auditorías energéticas para cámaras frigoríficas (MVP).
+# Mini Auditoría Energética – Cold Store Audit
+
+> Herramienta en Python para estimar el consumo energético, pérdidas térmicas y autonomía ante cortes eléctricos en **cámaras frigoríficas industriales**.  
+> Desarrollado por [InsightIQx](https://github.com/insightiqx) – proyecto MVP en evolución.
+
+---
 
 ## Qué hace
-- Calcula cargas térmicas (transmisión, infiltraciones, producto).
-- Estima consumo eléctrico (kWh/día) y coste (€).
-- Simula escenarios y resiliencia ante blackout.
-- Genera un informe en Markdown a partir de una plantilla Jinja2 (PDF opcional).
 
-## Requisitos
-Python 3.11 recomendado.
+- Calcula cargas térmicas: **transmisión**, **infiltraciones**, **producto**.  
+- Estima consumo eléctrico (**kWh/día**) y coste (**€/mes**).  
+- Simula mejoras de eficiencia: COP, aislamiento, aperturas, setpoint.  
+- Evalúa la **resiliencia ante blackout** (horas hasta +5 °C).  
+- Genera un **informe automático** en Markdown/PDF con tablas y gráficos.  
+- Incluye una **demo interactiva** en *Streamlit*.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate  # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
+---
 
-## Uso rápido
+## Ejemplo rápido
+
 ```bash
 python src/main.py --input src/examples/intake_example.yaml --out reports/demo
-```
-
-Esto generará:
-- `reports/demo/report.md`
-- Gráficos PNG dentro de `reports/demo/`
-
-*(Opcional)* Convertir a PDF (por ejemplo, con WeasyPrint):
-```bash
-weasyprint reports/demo/report.md reports/demo/report.pdf
-```
-
-## Streamlit (demo ligera)
-```bash
-streamlit run src/app/streamlit_app.py
-```
-
-## Estructura
-```
-cold-energy-audit/
-├─ src/
-│  ├─ core/
-│  │  ├─ physics.py
-│  │  ├─ models.py
-│  │  └─ report.py
-│  ├─ templates/
-│  │  └─ report.md.j2
-│  ├─ app/
-│  │  └─ streamlit_app.py
-│  ├─ examples/
-│  │  └─ intake_example.yaml
-│  └─ main.py
-├─ reports/
-├─ data/
-├─ tests/
-├─ requirements.txt
-└─ README.md
-```
-
-## Licencia
-MIT
